@@ -16,7 +16,7 @@ app.use(express.json({ limit: '8mb' }));
 app.use('/uploads', express.static(path.join(ROOT, 'uploads')));
 app.use('/out', express.static(path.join(ROOT, 'out')));
 
-for (const d of ['uploads/characters', 'uploads/refs', 'out', 'data']) {
+for (const d of ['uploads/characters', 'uploads/refs', 'uploads/refilm', 'out', 'data']) {
   fs.mkdirSync(path.join(ROOT, d), { recursive: true });
 }
 
@@ -27,6 +27,7 @@ import projectRoutes from './routes/projects.js';
 import farmRoutes from './routes/farm.js';
 import assemblyRoutes from './routes/assembly.js';
 import uploadRoutes from './routes/uploads.js';
+import refilmRoutes from './routes/refilm.js';
 
 app.use('/api/settings', settingsRoutes);
 app.use('/api/idea', ideaRoutes);
@@ -35,6 +36,12 @@ app.use('/api/projects', projectRoutes);
 app.use('/api/farm', farmRoutes);
 app.use('/api/assembly', assemblyRoutes);
 app.use('/api/uploads', uploadRoutes);
+app.use('/api/refilm', refilmRoutes);
+
+app.use('/api', (_req, res) => res.status(404).json({ error: 'API endpoint not found.' }));
+app.use('/api', (err, _req, res, _next) => {
+  res.status(err?.status || 500).json({ error: err?.message || 'Internal server error.' });
+});
 
 const dist = path.join(ROOT, 'dist');
 if (fs.existsSync(dist)) {

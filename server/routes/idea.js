@@ -13,8 +13,15 @@ const safeError = (res, error) => res.status(error.status || 500).json({ error: 
 r.post('/listModels', async (_, res) => {
   if (!ready(res)) return;
   const { cookie, bearer } = getIdeaCredentials();
-  try { res.json(await idea.listModels(cookie, bearer)); }
-  catch (error) { safeError(res, error); }
+  try {
+    const [modelsRes, accountStatus] = await Promise.all([
+      idea.listModels(cookie, bearer),
+      idea.getIdeaAccountStatus(cookie, bearer),
+    ]);
+    res.json({ ...modelsRes, accountStatus });
+  } catch (error) {
+    safeError(res, error);
+  }
 });
 
 r.post('/initiate', async (req, res) => {
@@ -41,12 +48,5 @@ r.post('/listSessions', async (req, res) => {
 r.get('/models', (_, res) => res.json(idea.MODELS));
 r.get('/resolutions', (_, res) => res.json(idea.RESOLUTIONS));
 r.get('/aspects', (_, res) => res.json(idea.ASPECTS));
-
-r.post('/uploadUrl', async (req, res) => {
-  if (!ready(res)) return;
-  const { cookie, bearer } = getIdeaCredentials();
-  try { res.json(await idea.createUploadUrl(req.body?.fileName, req.body?.contentType, cookie, bearer)); }
-  catch (error) { safeError(res, error); }
-});
 
 export default r;

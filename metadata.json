@@ -1,0 +1,8 @@
+{
+  "name": "Cinema Engine — AI Film Studio",
+  "description": "Sequential AI cinema studio for Seedance 2.0 Mini continuous films, character identity locks, Gemini AI Director planning, and FFmpeg full-film assembly.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
