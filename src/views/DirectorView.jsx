@@ -73,7 +73,8 @@ export default function DirectorView({ project, setProject, auth }) {
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || 'Could not load this film.');
       if (!active) return;
-      setCharacters(data.characters || []);`r`n      setExistingShotCount(data.shots?.length || 0);
+      setCharacters(data.characters || []);
+      setExistingShotCount(data.shots?.length || 0);
       setRefs(data.refs || []);
       setScreenplay(data.screenplay || null);
     }).catch(err => { if (active) setError(err.message); });
